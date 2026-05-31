@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+/* ── Navbar ── */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+nav h1 { font-size: 1.4rem; color: #38bdf8; }
+
+nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+nav a:hover { color: #38bdf8; }
+
+/* ── Main ── */
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ── Card ── */
+.card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid #334155;
+}
+
+.card h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ── Form ── */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.form-group input {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+/* ── Button ── */
+button[type="submit"] {
+    width: 100%;
+    padding: 0.85rem;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover { background: #0ea5e9; }
+button[type="submit"]:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+
+/* ── Result Page ── */
+.result-card { text-align: center; }
+
+.result-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+.result-card h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+.probability-bar-container {
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.probability-bar {
+    background: #0f172a;
+    border-radius: 99px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.probability-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s ease;
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.stat-item {
+    background: #0f172a;
+    padding: 0.8rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.stat-label { font-size: 0.75rem; color: #64748b; }
+.stat-value { font-size: 1rem; font-weight: 600; color: #e2e8f0; }
+
+/* ── Actions ── */
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.btn-primary  { background: #38bdf8; color: #0f172a; }
+.btn-secondary { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+
+.btn-primary:hover, .btn-secondary:hover { opacity: 0.85; }
+
+/* ── Dashboard ── */
+.stats-banner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.banner-stat {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.banner-number { font-size: 2rem; font-weight: 700; color: #38bdf8; }
+.banner-label  { font-size: 0.8rem; color: #64748b; }
+
+/* ── History ── */
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #334155;
+}
+
+.history-item:last-child { border-bottom: none; }
+
+.history-left  { display: flex; align-items: center; gap: 1rem; }
+.history-right { text-align: right; }
+
+.risk-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+}
+
+.history-date    { font-size: 0.8rem; color: #64748b; }
+.history-prob    { font-size: 1.3rem; font-weight: 700; color: #38bdf8; display: block; }
+.history-details { font-size: 0.8rem; color: #64748b; }

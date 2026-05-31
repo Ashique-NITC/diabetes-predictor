@@ -1,0 +1,13 @@
+# Python
+ml/__pycache__/
+ml/*.pkl
+ml/model.pkl
+ml/scaler.pkl
+ml/features.pkl
+
+# Node
+server/node_modules/
+server/.env
+
+# Dataset (too large)
+ml/diabetes.csv

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h1>🏥 DiabetesAI</h1>
+        <div>
+            <a href="index.html">Predict</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="card result-card">
+
+            <div id="resultIcon" class="result-icon"></div>
+            <h2 id="resultTitle"></h2>
+            <p id="resultSubtitle"></p>
+
+            <div class="probability-bar-container">
+                <div class="probability-label">
+                    <span>Risk Probability</span>
+                    <span id="probabilityText"></span>
+                </div>
+                <div class="probability-bar">
+                    <div class="probability-fill" id="probabilityFill"></div>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="patientStats"></div>
+
+            <div class="actions">
+                <a href="index.html" class="btn-secondary">New Prediction</a>
+                <a href="dashboard.html" class="btn-primary">View Dashboard</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const result  = JSON.parse(localStorage.getItem('predictionResult'))
+        const patient = JSON.parse(localStorage.getItem('patientData'))
+
+        if (!result) {
+            window.location.href = 'index.html'
+        }
+
+        // Set risk color and message
+        const riskConfig = {
+            High:   { color: '#ef4444', icon: '🔴', title: 'High Diabetes Risk', subtitle: 'This patient shows significant risk factors. Immediate medical consultation recommended.' },
+            Medium: { color: '#f59e0b', icon: '🟡', title: 'Medium Diabetes Risk', subtitle: 'Some risk factors present. Regular monitoring and lifestyle changes advised.' },
+            Low:    { color: '#10b981', icon: '🟢', title: 'Low Diabetes Risk',    subtitle: 'Risk factors appear minimal. Maintain healthy lifestyle and regular checkups.' }
+        }
+
+        const config = riskConfig[result.risk]
+
+        document.getElementById('resultIcon').textContent    = config.icon
+        document.getElementById('resultTitle').textContent   = config.title
+        document.getElementById('resultSubtitle').textContent = config.subtitle
+
+        // Probability bar
+        document.getElementById('probabilityText').textContent   = `${result.probability}%`
+        document.getElementById('probabilityFill').style.width   = `${result.probability}%`
+        document.getElementById('probabilityFill').style.background = config.color
+
+        // Patient stats
+        const labels = {
+            pregnancies: 'Pregnancies', glucose: 'Glucose',
+            bloodPressure: 'Blood Pressure', skinThickness: 'Skin Thickness',
+            insulin: 'Insulin', bmi: 'BMI', dpf: 'Pedigree Function', age: 'Age'
+        }
+
+        const statsHTML = Object.entries(patient).map(([key, value]) => `
+            <div class="stat-item">
+                <span class="stat-label">${labels[key]}</span>
+                <span class="stat-value">${value}</span>
+            </div>
+        `).join('')
+
+        document.getElementById('patientStats').innerHTML = statsHTML
+    </script>
+
+</body>
+</html>

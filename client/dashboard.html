@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h1>🏥 DiabetesAI</h1>
+        <div>
+            <a href="index.html">Predict</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <div class="stats-banner" id="statsBanner"></div>
+
+        <div class="card">
+            <h2>Prediction History</h2>
+            <p class="subtitle">All past patient assessments</p>
+            <div id="historyList"></div>
+        </div>
+
+    </main>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                const response = await fetch('http://localhost:3000/history')
+                const records  = await response.json()
+
+                // Summary stats
+                const total  = records.length
+                const high   = records.filter(r => r.risk === 'High').length
+                const medium = records.filter(r => r.risk === 'Medium').length
+                const low    = records.filter(r => r.risk === 'Low').length
+
+                document.getElementById('statsBanner').innerHTML = `
+                    <div class="banner-stat">
+                        <span class="banner-number">${total}</span>
+                        <span class="banner-label">Total Predictions</span>
+                    </div>
+                    <div class="banner-stat">
+                        <span class="banner-number" style="color:#ef4444">${high}</span>
+                        <span class="banner-label">High Risk</span>
+                    </div>
+                    <div class="banner-stat">
+                        <span class="banner-number" style="color:#f59e0b">${medium}</span>
+                        <span class="banner-label">Medium Risk</span>
+                    </div>
+                    <div class="banner-stat">
+                        <span class="banner-number" style="color:#10b981">${low}</span>
+                        <span class="banner-label">Low Risk</span>
+                    </div>
+                `
+
+                // History list
+                if (records.length === 0) {
+                    document.getElementById('historyList').innerHTML =
+                        '<p style="text-align:center;color:#888">No predictions yet. <a href="index.html">Make your first one!</a></p>'
+                    return
+                }
+
+                const riskColors = { High: '#ef4444', Medium: '#f59e0b', Low: '#10b981' }
+
+                const historyHTML = records.map(r => `
+                    <div class="history-item">
+                        <div class="history-left">
+                            <span class="risk-badge" style="background:${riskColors[r.risk]}">
+                                ${r.risk} Risk
+                            </span>
+                            <span class="history-date">
+                                ${new Date(r.createdAt).toLocaleString()}
+                            </span>
+                        </div>
+                        <div class="history-right">
+                            <span class="history-prob">${r.probability}%</span>
+                            <span class="history-details">
+                                Age ${r.age} | BMI ${r.bmi} | Glucose ${r.glucose}
+                            </span>
+                        </div>
+                    </div>
+                `).join('')
+
+                document.getElementById('historyList').innerHTML = historyHTML
+
+            } catch (error) {
+                document.getElementById('historyList').innerHTML =
+                    '<p style="color:red">Error loading history. Make sure servers are running!</p>'
+            }
+        }
+
+        loadDashboard()
+    </script>
+
+</body>
+</html>
